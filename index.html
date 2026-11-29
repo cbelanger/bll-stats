@@ -29,6 +29,10 @@
     (function () {
       var c = null; try { c = localStorage.getItem("bll-theme"); } catch (e) { /* stockage bloqué */ }
       document.documentElement.classList.toggle("sombre", c ? c === "sombre" : matchMedia("(prefers-color-scheme: dark)").matches);
+      // Temps des fêtes : décor du 1er décembre au 6 janvier (?fetes=1 / ?fetes=0 pour forcer)
+      var d = new Date(), f = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+      var q = /[?&]fetes=([01])/.exec(location.search); if (q) f = q[1] === "1";
+      document.documentElement.classList.toggle("fetes", f);
     })();
   </script>
 </head>
@@ -68,6 +72,7 @@
   </main>
 
   <footer class="pied">
+    <span class="voeux">❄ Joyeuses fêtes ! ❄</span>
     <span id="version"></span>
     <span id="maj"></span>
     <span>Réalisation : Christian Bélanger · Code sous licence MIT</span>

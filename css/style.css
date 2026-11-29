@@ -591,6 +591,17 @@ a.lieu-lien::before { content: ""; display: inline-block; width: .7em; height: .
 .pied > span { display: block; }
 .pied .d-court { display: none; }   /* date abrégée : téléphone seulement */
 
+/* ---------- Temps des fêtes (classe « fetes » posée sur <html> du 1er déc. au 6 janv., script du <head>) :
+   guirlande lumineuse sous la barre, flocons très pâles dans la barre, vœux au pied. Rien d'animé. */
+.pied .voeux { display: none; }
+.fetes .pied .voeux { display: block; font: 600 1.05rem/1.4 var(--titre); color: var(--encre); letter-spacing: .02em; margin-bottom: .3rem; }
+.fetes .barre { background: url("../assets/fetes/flocons.svg") 0 0 / 300px 70px repeat, var(--marine); }
+.fetes .barre::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 24px; pointer-events: none;
+  background: url("../assets/fetes/guirlande.svg") 0 0 / 128px 24px repeat-x;
+}
+.fetes main { padding-top: 2.2rem; }   /* les ampoules ne touchent pas le titre */
+
 @media (max-width: 720px) {
   .barre { position: relative; }
   .filtres { margin-left: 0; width: 100%; justify-content: space-between; }

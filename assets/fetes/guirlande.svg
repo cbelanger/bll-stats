@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="24" viewBox="0 0 128 24">
+  <!-- Guirlande lumineuse du temps des fêtes (motif répété sous la barre du haut, voir css/style.css .fetes) -->
+  <path d="M0 1Q16 13 32 1T64 1T96 1T128 1" fill="none" stroke="#1F5A36" stroke-width="1.4"/>
+  <g id="a" transform="rotate(-12 16 7)">
+    <circle cx="16" cy="15" r="7.5" fill="#E8283C" opacity=".2"/>
+    <rect x="13.8" y="6" width="4.4" height="3.6" rx="1" fill="#2B2F3A"/>
+    <ellipse cx="16" cy="14.6" rx="3.6" ry="5.2" fill="#E8283C"/>
+    <ellipse cx="14.8" cy="12.8" rx="1" ry="1.9" fill="#fff" opacity=".6"/>
+  </g>
+  <g transform="rotate(10 48 7)">
+    <circle cx="48" cy="15" r="7.5" fill="#F5C33B" opacity=".22"/>
+    <rect x="45.8" y="6" width="4.4" height="3.6" rx="1" fill="#2B2F3A"/>
+    <ellipse cx="48" cy="14.6" rx="3.6" ry="5.2" fill="#F5C33B"/>
+    <ellipse cx="46.8" cy="12.8" rx="1" ry="1.9" fill="#fff" opacity=".6"/>
+  </g>
+  <g transform="rotate(-8 80 7)">
+    <circle cx="80" cy="15" r="7.5" fill="#2FA35E" opacity=".2"/>
+    <rect x="77.8" y="6" width="4.4" height="3.6" rx="1" fill="#2B2F3A"/>
+    <ellipse cx="80" cy="14.6" rx="3.6" ry="5.2" fill="#2FA35E"/>
+    <ellipse cx="78.8" cy="12.8" rx="1" ry="1.9" fill="#fff" opacity=".6"/>
+  </g>
+  <g transform="rotate(13 112 7)">
+    <circle cx="112" cy="15" r="7.5" fill="#4BA3FF" opacity=".22"/>
+    <rect x="109.8" y="6" width="4.4" height="3.6" rx="1" fill="#2B2F3A"/>
+    <ellipse cx="112" cy="14.6" rx="3.6" ry="5.2" fill="#4BA3FF"/>
+    <ellipse cx="110.8" cy="12.8" rx="1" ry="1.9" fill="#fff" opacity=".6"/>
+  </g>
+</svg>
