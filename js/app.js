@@ -1432,8 +1432,13 @@ function horaireT(i) {
     const ronde = m?.ronde || c?.ronde;
     if (m) {
       const r = resultat(m);
-      const det = [m.tirs.nous != null || m.tirs.adv != null ? `tirs ${m.tirs.nous ?? "?"}–${m.tirs.adv ?? "?"}` : "",
-        svArret(m) != null ? `${pct(m.tirs.adv - m.buts.adv, m.tirs.adv)} d’arrêts` : ""].filter(Boolean).join(" · ");
+      // Gardienne avec son % d'arrêts (changement : la part de chacune, « X 80,0 % puis Y 85,0 % »)
+      const ps = partsG(m).filter(p => p.nom || p.numero != null);
+      const gard = ps.length > 1
+        ? ps.map(p => `${esc(nomGardienne(p))}${p.tirs != null ? ` ${pct(p.tirs - p.buts, p.tirs)}` : ""}`).join(" puis ")
+        : [ps.length ? esc(nomGardienne(ps[0])) : "", svArret(m) != null ? `${pct(m.tirs.adv - m.buts.adv, m.tirs.adv)} d’arrêts` : ""].filter(Boolean).join(", ");
+      const det = [m.tirs.nous != null || m.tirs.adv != null ? `tirs ${m.tirs.nous ?? "?"}–${m.tirs.adv ?? "?"}` : "", gard]
+        .filter(Boolean).join(" · ");
       return `<div class="m-t lien" tabindex="0" data-id="${esc(m.id)}"><span class="h">${heureFr(h) || "–"}</span>
         <span class="adv">${ronde ? `<small class="ronde">${esc(ronde)}</small>` : ""}${esc(m.adversaire)}</span>
         <span class="sc">${m.buts.nous}–${m.buts.adv} <span class="res ${r}">${r}</span></span>${lieu}${det ? `<span class="lieu">${det}</span>` : ""}</div>`;
