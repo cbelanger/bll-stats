@@ -962,6 +962,7 @@ function vueMatch(id) {
       </div>` : sz.tentatives ? `<p class="sous" style="font-size:.85rem">Détail par période non disponible pour ce match.</p>` : ""}
     </section>
     ${m.notes ? `<section class="panneau"><h3>Observations et notes</h3><p class="notes">${esc(m.notes)}</p></section>` : ""}
+    ${m.responsable ? `<p class="saisi-par">Statistiques saisies par <b>${esc(m.responsable.trim().replace(/^\p{Ll}/u, c => c.toUpperCase()))}</b> lors du match.</p>` : ""}
   </div>`;
 }
 

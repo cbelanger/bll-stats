@@ -595,6 +595,8 @@ a.lieu-lien::before { content: ""; display: inline-block; width: .7em; height: .
 .pied { text-align: center; color: var(--doux); font-size: .85rem; padding: 0 1rem 2rem; }
 .pied > span { display: block; }
 .pied .d-court { display: none; }   /* date abrégée : téléphone seulement */
+.saisi-par { grid-column: 1 / -1; margin: .25rem 0 0; text-align: center; color: var(--doux); font-size: .9rem; }   /* fiche de match : responsable */
+.saisi-par b { color: var(--encre); font-weight: 600; }
 
 /* ---------- Temps des fêtes (classe « fetes » posée sur <html> du 1er déc. au 6 janv., script du <head>) :
    guirlande lumineuse sous la barre, flocons très pâles dans la barre, vœux au pied. Rien d'animé. */
